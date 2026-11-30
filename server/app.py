@@ -310,7 +310,7 @@ def rss_feed():
 def health():
     try:
         with conn() as db:
-            db.execute("SELECT 1").fetchone()
+            db.execute("SELECT id FROM posts LIMIT 1").fetchone()
     except sqlite3.Error:
         return jsonify(status="unavailable", database="unavailable", uploads="unknown"), 503
     if not UPLOAD_DIR.is_dir() or not os.access(UPLOAD_DIR, os.W_OK):

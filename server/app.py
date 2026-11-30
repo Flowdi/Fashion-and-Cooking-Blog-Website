@@ -112,9 +112,12 @@ def auth(fn):
 
 def json_list(value):
     try:
-        return json.loads(value or "[]")
+        items = json.loads(value or "[]")
     except (TypeError, json.JSONDecodeError):
         return []
+    if not isinstance(items, list):
+        return []
+    return [item for item in items if isinstance(item, str)]
 
 
 def serialize(row):

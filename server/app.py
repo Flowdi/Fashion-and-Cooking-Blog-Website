@@ -268,11 +268,14 @@ def rss_feed():
             "SELECT slug, category, title, excerpt, created_at, updated_at FROM posts "
             "WHERE status='published' ORDER BY created_at DESC LIMIT 30"
         ).fetchall()
-    latest_change = rows[0]["updated_at"] or rows[0]["created_at"] if rows else None
-    last_build = format_datetime(
-        datetime.fromisoformat(latest_change).astimezone()
+    latest_change = max(
+        (row["updated_at"] or row["created_at"] for row in rows),
+        default=None,
+    )
+    last_build = (
+        format_datetime(datetime.fromisoformat(latest_change).astimezone())
         if latest_change
-        else datetime.now().astimezone()
+        else None
     )
     items = []
     for row in rows:
@@ -296,7 +299,7 @@ def rss_feed():
         '<atom:link href="https://nellos-world.de/api/feed.xml" rel="self" type="application/rss+xml" />'
         "<description>Fashion-Projekte, Rezepte und persönliche Geschichten.</description>"
         '<language>de</language>'
-        f"<lastBuildDate>{last_build}</lastBuildDate>"
+        f"{f'<lastBuildDate>{last_build}</lastBuildDate>' if last_build else ''}"
         f"{''.join(items)}"
         "</channel></rss>"
     )

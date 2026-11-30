@@ -577,7 +577,15 @@ function ShareButton({ post }: { post: Post }) {
     </div>
   );
 }
-function Article({ post, related = [] }: { post: Post; related?: Post[] }) {
+function Article({
+  post,
+  related = [],
+  isPreview = false,
+}: {
+  post: Post;
+  related?: Post[];
+  isPreview?: boolean;
+}) {
   const isExample = posts.includes(post);
   const wasUpdated =
     post.updatedAt &&
@@ -755,10 +763,14 @@ function Article({ post, related = [] }: { post: Post; related?: Post[] }) {
               </div>
             </section>
           )}
-          <ShareButton post={post} />
-          <SiteLink className="gold-link" to={`/${post.category.toLowerCase()}`}>
-            ← Zurück zu {post.category}
-          </SiteLink>
+          {!isPreview && (
+            <>
+              <ShareButton post={post} />
+              <SiteLink className="gold-link" to={`/${post.category.toLowerCase()}`}>
+                ← Zurück zu {post.category}
+              </SiteLink>
+            </>
+          )}
         </div>
       </article>
     </main>
@@ -1588,7 +1600,7 @@ function Redaktion() {
             <button className="preview-close" autoFocus onClick={() => setPreview(null)}>
               Schließen
             </button>
-            <Article post={preview} />
+            <Article post={preview} isPreview />
           </div>
         </div>
       )}

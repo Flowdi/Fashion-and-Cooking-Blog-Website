@@ -915,6 +915,7 @@ function Redaktion() {
       });
       if (r.ok) {
         form.reset();
+        setFieldLengths({ title: 0, excerpt: 0, content: 0 });
         setDirty(false);
         setEditing(null);
         setCategory("Fashion");

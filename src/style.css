@@ -397,13 +397,17 @@ nav a[aria-current="page"] {
 }
 .article-head > div {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 17px;
+  gap: 6px 17px;
   color: #8f8579;
   font-size: 11px;
 }
 .article-head i {
   color: var(--gold);
+}
+.article-head time {
+  white-space: nowrap;
 }
 .article-image {
   width: min(1200px, 94vw);

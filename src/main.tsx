@@ -765,7 +765,7 @@ function Article({
           )}
           {!isPreview && (
             <>
-              <ShareButton post={post} />
+              <ShareButton key={post.slug} post={post} />
               <SiteLink className="gold-link" to={`/${post.category.toLowerCase()}`}>
                 ← Zurück zu {post.category}
               </SiteLink>

@@ -485,7 +485,10 @@ def update_post(post_id):
 @app.patch("/api/admin/posts/<int:post_id>/status")
 @auth
 def change_status(post_id):
-    status = (request.get_json(silent=True) or {}).get("status")
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(error="invalid"), 400
+    status = data.get("status")
     if status not in ("draft", "published"):
         return jsonify(error="invalid"), 400
     with conn() as db:

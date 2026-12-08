@@ -1059,6 +1059,10 @@ function Redaktion() {
               if (!response.ok) throw new Error();
               setLogged(false);
               setDirty(false);
+              setEditing(null);
+              setCategory("Fashion");
+              setAdminPosts([]);
+              setPasswordDraft({ newPassword: "", confirmation: "" });
               setMessage("");
             } catch {
               setMessage("Abmelden fehlgeschlagen. Bitte erneut versuchen.");

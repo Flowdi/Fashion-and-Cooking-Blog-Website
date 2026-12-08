@@ -898,8 +898,10 @@ function Redaktion() {
         load();
       } else if (r.status === 429) {
         setMessage("Zu viele Versuche. Bitte in einigen Minuten erneut probieren.");
-      } else {
+      } else if (r.status === 401) {
         setMessage("Das Passwort ist nicht korrekt.");
+      } else {
+        setMessage("Die Anmeldung ist gerade nicht möglich. Bitte erneut versuchen.");
       }
     } catch {
       setMessage("Die Anmeldung ist gerade nicht erreichbar. Bitte erneut versuchen.");

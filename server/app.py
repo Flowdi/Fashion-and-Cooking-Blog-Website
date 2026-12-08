@@ -251,7 +251,8 @@ def request_too_large(_error):
 
 
 @app.errorhandler(sqlite3.Error)
-def database_unavailable(_error):
+def database_unavailable(error):
+    app.logger.error("Database request failed", exc_info=error)
     return jsonify(error="database unavailable"), 503
 
 

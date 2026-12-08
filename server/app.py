@@ -232,11 +232,14 @@ def security_headers(response):
     response.headers["Permissions-Policy"] = "camera=(), geolocation=(), microphone=()"
     response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     response.headers["X-Permitted-Cross-Domain-Policies"] = "none"
-    if request.path in ("/api/posts", "/api/feed.xml") and request.method == "GET":
+    if (
+        request.path in ("/api/posts", "/api/feed.xml")
+        and request.method in ("GET", "HEAD")
+        and response.status_code == 200
+    ):
         response.headers["Cache-Control"] = "public, max-age=60"
-        if response.status_code == 200:
-            response.add_etag()
-            response.make_conditional(request)
+        response.add_etag()
+        response.make_conditional(request)
     else:
         response.headers["Cache-Control"] = "no-store"
     return response

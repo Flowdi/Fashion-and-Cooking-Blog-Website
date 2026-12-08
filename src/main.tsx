@@ -206,8 +206,8 @@ const passwordErrorMessages: Record<string, string> = {
 };
 
 function showFallbackImage(event: React.SyntheticEvent<HTMLImageElement>) {
-  event.currentTarget.onerror = null;
-  event.currentTarget.src = fallbackImage;
+  const image = event.currentTarget;
+  if (image.getAttribute("src") !== fallbackImage) image.src = fallbackImage;
 }
 
 function validateSelectedImages(formData: FormData, existingGalleryCount: number) {

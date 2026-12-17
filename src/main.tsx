@@ -895,7 +895,7 @@ function Redaktion() {
       if (r.ok) {
         setPassword("");
         setMessage("");
-        load();
+        await load();
       } else if (r.status === 429) {
         setMessage("Zu viele Versuche. Bitte in einigen Minuten erneut probieren.");
       } else if (r.status === 401) {

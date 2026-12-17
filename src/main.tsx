@@ -1464,7 +1464,7 @@ function Redaktion() {
                     setEditing(p);
                     setCategory(p.category);
                     setDirty(false);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    window.scrollTo({ top: 0 });
                   }}
                 >
                   Bearbeiten

@@ -485,7 +485,7 @@ function Home({ lang, items }: { lang: keyof typeof labels; items: Post[] }) {
         <div className="hero-copy">
           <small>{t.journal}</small>
           <h1>{t.hero}</h1>
-          <i>◇</i>
+          <i aria-hidden="true">◇</i>
         </div>
       </section>
       <section className="categories">
@@ -600,11 +600,11 @@ function Article({
           <p>{post.excerpt}</p>
           <div>
             <time dateTime={post.publishedAt}>{post.date}</time>
-            <i>◇</i>
+            <i aria-hidden="true">◇</i>
             <span>{post.readTime}</span>
             {wasUpdated && (
               <>
-                <i>◇</i>
+                <i aria-hidden="true">◇</i>
                 <time dateTime={post.updatedAt}>
                   Aktualisiert{" "}
                   {new Intl.DateTimeFormat("de-DE", { dateStyle: "medium" }).format(

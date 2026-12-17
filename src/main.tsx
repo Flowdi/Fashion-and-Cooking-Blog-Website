@@ -935,7 +935,7 @@ function Redaktion() {
         setCategory("Fashion");
         setSelectedFiles({ image: [], gallery: [] });
         setMessage(editing ? "Änderungen wurden gespeichert." : "Beitrag wurde gespeichert.");
-        load();
+        await load();
       } else if (!handleExpiredSession(r)) {
         const details = (await r.json().catch(() => ({}))) as { error?: string };
         setMessage(

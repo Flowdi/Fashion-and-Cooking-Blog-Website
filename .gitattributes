@@ -1,0 +1,2 @@
+# Keep the package manifest consistent with Prettier on Windows.
+/package.json text eol=lf

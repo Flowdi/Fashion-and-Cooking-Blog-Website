@@ -937,10 +937,11 @@ function Redaktion() {
         setMessage(editing ? "Änderungen wurden gespeichert." : "Beitrag wurde gespeichert.");
         await load();
       } else if (!handleExpiredSession(r)) {
-        const details = (await r.json().catch(() => ({}))) as { error?: string };
+        const details = (await r.json().catch(() => null)) as { error?: string } | null;
         setMessage(
-          saveErrorMessages[details.error ?? ""] ??
-            "Speichern fehlgeschlagen. Bitte Eingaben und Bilder prüfen.",
+          (details?.error && Object.hasOwn(saveErrorMessages, details.error)
+            ? saveErrorMessages[details.error]
+            : undefined) ?? "Speichern fehlgeschlagen. Bitte Eingaben und Bilder prüfen.",
         );
       }
     } catch {
@@ -1514,10 +1515,13 @@ function Redaktion() {
                 setPasswordDraft({ newPassword: "", confirmation: "" });
                 setMessage("Passwort wurde geändert.");
               } else if (!handleExpiredSession(response)) {
-                const details = (await response.json().catch(() => ({}))) as { error?: string };
+                const details = (await response.json().catch(() => null)) as {
+                  error?: string;
+                } | null;
                 setMessage(
-                  passwordErrorMessages[details.error ?? ""] ??
-                    "Passwortänderung fehlgeschlagen. Bitte erneut versuchen.",
+                  (details?.error && Object.hasOwn(passwordErrorMessages, details.error)
+                    ? passwordErrorMessages[details.error]
+                    : undefined) ?? "Passwortänderung fehlgeschlagen. Bitte erneut versuchen.",
                 );
               }
             } catch {

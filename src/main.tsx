@@ -412,7 +412,7 @@ function Header({
           {t.about}
         </SiteLink>
       </nav>
-      <div className="lang" aria-label="Sprache wählen">
+      <div className="lang" role="group" aria-label="Sprache wählen">
         {(["DE", "EN", "PL"] as const).map((item, i) => (
           <React.Fragment key={item}>
             <button

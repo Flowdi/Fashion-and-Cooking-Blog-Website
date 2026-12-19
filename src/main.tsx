@@ -976,7 +976,7 @@ function Redaktion() {
     }
   }
   async function deletePost(post: AdminPost) {
-    if (pendingPostId !== null || !confirm("Diesen Beitrag wirklich löschen?")) return;
+    if (pendingPostId !== null || !confirm(`„${post.title}“ wirklich löschen?`)) return;
     setPendingPostId(post.id);
     setMessage("Beitrag wird gelöscht …");
     try {

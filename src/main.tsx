@@ -266,6 +266,7 @@ const labels = {
   },
 };
 function navigate(path: string) {
+  if (location.pathname === path && !location.search && !location.hash) return;
   history.pushState({}, "", path);
   window.dispatchEvent(new PopStateEvent("popstate"));
   window.scrollTo(0, 0);

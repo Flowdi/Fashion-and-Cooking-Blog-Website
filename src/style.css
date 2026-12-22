@@ -419,6 +419,7 @@ nav a[aria-current="page"] {
   object-fit: cover;
 }
 .article-body {
+  overflow-wrap: anywhere;
   max-width: 790px;
   margin: 55px auto 0;
   padding: 0 24px;

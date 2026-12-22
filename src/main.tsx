@@ -428,7 +428,7 @@ function Header({
             >
               {item}
             </button>
-            {i < 2 && <span>·</span>}
+            {i < 2 && <span aria-hidden="true">·</span>}
           </React.Fragment>
         ))}
       </div>

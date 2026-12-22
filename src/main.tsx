@@ -917,7 +917,7 @@ function Redaktion() {
   }
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy) return;
+    if (busy || pendingPostId !== null) return;
     const form = e.currentTarget;
     const formData = new FormData(form);
     const uploadError = validateSelectedImages(formData, editing?.gallery?.length ?? 0);
@@ -982,7 +982,7 @@ function Redaktion() {
     }
   }
   async function deletePost(post: AdminPost) {
-    if (pendingPostId !== null || !confirm(`„${post.title}“ wirklich löschen?`)) return;
+    if (busy || pendingPostId !== null || !confirm(`„${post.title}“ wirklich löschen?`)) return;
     setPendingPostId(post.id);
     setMessage("Beitrag wird gelöscht …");
     try {

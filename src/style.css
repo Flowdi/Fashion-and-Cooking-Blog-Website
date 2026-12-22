@@ -425,6 +425,7 @@ nav a[aria-current="page"] {
 }
 .article-share {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 14px;
   margin: 38px 0 24px;

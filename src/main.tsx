@@ -1044,6 +1044,8 @@ function Redaktion() {
       if (adminSort === "title") return left.title.localeCompare(right.title, "de");
       const leftTimestamp = new Date(left.updatedAt ?? left.publishedAt ?? "").getTime();
       const rightTimestamp = new Date(right.updatedAt ?? right.publishedAt ?? "").getTime();
+      if (!Number.isFinite(leftTimestamp)) return Number.isFinite(rightTimestamp) ? 1 : 0;
+      if (!Number.isFinite(rightTimestamp)) return -1;
       const difference = leftTimestamp - rightTimestamp;
       return adminSort === "updated-asc" ? difference : -difference;
     });

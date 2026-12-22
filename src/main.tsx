@@ -68,7 +68,10 @@ function isPost(value: unknown): value is Post {
     typeof post.title === "string" &&
     typeof post.excerpt === "string" &&
     typeof post.image === "string" &&
+    typeof post.date === "string" &&
+    typeof post.readTime === "string" &&
     Array.isArray(post.content) &&
+    post.content.every((paragraph) => typeof paragraph === "string") &&
     (post.category === "Fashion" || post.category === "Cooking")
   );
 }

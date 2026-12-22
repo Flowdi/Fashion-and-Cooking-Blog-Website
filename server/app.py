@@ -172,7 +172,8 @@ def lines(value):
 
 
 def paragraphs(value):
-    return [part.strip() for part in re.split(r"\n\s*\n", value or "") if part.strip()]
+    text = (value or "").replace("\r\n", "\n").replace("\r", "\n")
+    return [part.strip() for part in re.split(r"\n\s*\n", text) if part.strip()]
 
 
 def save_image(file):

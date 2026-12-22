@@ -260,7 +260,7 @@ def database_unavailable(error):
 def public_posts():
     with conn() as db:
         rows = db.execute(
-            "SELECT * FROM posts WHERE status='published' ORDER BY created_at DESC"
+            "SELECT * FROM posts WHERE status='published' ORDER BY created_at DESC, id DESC"
         ).fetchall()
     return jsonify([serialize(row) for row in rows])
 
@@ -270,7 +270,7 @@ def rss_feed():
     with conn() as db:
         rows = db.execute(
             "SELECT slug, category, title, excerpt, created_at, updated_at FROM posts "
-            "WHERE status='published' ORDER BY created_at DESC LIMIT 30"
+            "WHERE status='published' ORDER BY created_at DESC, id DESC LIMIT 30"
         ).fetchall()
     latest_change = max(
         (row["updated_at"] or row["created_at"] for row in rows),
@@ -356,7 +356,7 @@ def logout():
 @auth
 def admin_posts():
     with conn() as db:
-        rows = db.execute("SELECT * FROM posts ORDER BY created_at DESC").fetchall()
+        rows = db.execute("SELECT * FROM posts ORDER BY created_at DESC, id DESC").fetchall()
     return jsonify([serialize(row) for row in rows])
 
 

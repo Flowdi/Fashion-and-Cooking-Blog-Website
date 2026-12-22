@@ -1207,7 +1207,7 @@ function Redaktion() {
               1024 /
               1024
             ).toFixed(1)}{" "}
-            MB insgesamt
+            MiB insgesamt
           </p>
         )}
         {editing?.gallery && editing.gallery.length > 0 && (

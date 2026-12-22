@@ -421,6 +421,8 @@ function Header({
           <React.Fragment key={item}>
             <button
               className={lang === item ? "active" : ""}
+              lang={item.toLowerCase()}
+              aria-label={{ DE: "Deutsch", EN: "English", PL: "Polski" }[item]}
               aria-pressed={lang === item}
               onClick={() => setLang(item)}
             >

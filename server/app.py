@@ -277,11 +277,10 @@ def rss_feed():
         (row["updated_at"] or row["created_at"] for row in rows),
         default=None,
     )
-    last_build = (
-        format_datetime(datetime.fromisoformat(latest_change).astimezone())
-        if latest_change
-        else None
-    )
+    build_date_xml = ""
+    if latest_change:
+        last_build = format_datetime(datetime.fromisoformat(latest_change).astimezone())
+        build_date_xml = f"<lastBuildDate>{last_build}</lastBuildDate>"
     items = []
     for row in rows:
         url = f"https://nellos-world.de/beitrag/{row['slug']}"
@@ -304,7 +303,7 @@ def rss_feed():
         '<atom:link href="https://nellos-world.de/api/feed.xml" rel="self" type="application/rss+xml" />'
         "<description>Fashion-Projekte, Rezepte und persönliche Geschichten.</description>"
         '<language>de</language>'
-        f"{f'<lastBuildDate>{last_build}</lastBuildDate>' if last_build else ''}"
+        f"{build_date_xml}"
         f"{''.join(items)}"
         "</channel></rss>"
     )

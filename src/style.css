@@ -258,10 +258,12 @@ nav a[aria-current="page"] {
   color: #b9b0a5;
 }
 .post-card h3 {
+  overflow-wrap: anywhere;
   font: 500 27px/1.05 "Cormorant Garamond";
   margin: 9px 15px;
 }
 .post-card p {
+  overflow-wrap: anywhere;
   font-size: 13px;
   line-height: 1.55;
   color: #aaa095;

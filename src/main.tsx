@@ -957,7 +957,7 @@ function Redaktion() {
     }
   }
   async function changePostStatus(post: AdminPost) {
-    if (pendingPostId !== null) return;
+    if (busy || pendingPostId !== null) return;
     setPendingPostId(post.id);
     setMessage("Beitragsstatus wird aktualisiert …");
     try {

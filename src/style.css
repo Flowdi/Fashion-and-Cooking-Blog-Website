@@ -767,6 +767,8 @@ footer {
   padding: 17px 0;
 }
 .admin-post-row > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 6px;

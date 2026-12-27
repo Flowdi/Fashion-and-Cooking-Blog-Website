@@ -390,6 +390,7 @@ nav a[aria-current="page"] {
   font-size: 11px;
 }
 .article-head h1 {
+  overflow-wrap: anywhere;
   font: 500 clamp(50px, 7vw, 90px)/0.92 "Cormorant Garamond";
   margin: 18px 0;
 }

@@ -1359,7 +1359,7 @@ function Redaktion() {
           </div>
         )}
         <div className="form-actions">
-          <button className="primary" type="submit" disabled={busy}>
+          <button className="primary" type="submit" disabled={busy || pendingPostId !== null}>
             {busy ? "Wird gespeichert …" : editing ? "Änderungen speichern" : "Beitrag speichern"}
           </button>
           {editing && (
